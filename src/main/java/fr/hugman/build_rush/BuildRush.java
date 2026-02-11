@@ -7,7 +7,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.util.Identifier;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import xyz.nucleoid.plasmid.api.game.GameType;
+import xyz.nucleoid.plasmid.api.game.GameTypes;
 
 public class BuildRush implements ModInitializer {
 	public static final String ID = "build_rush";
@@ -16,7 +16,7 @@ public class BuildRush implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		BRRegistries.register();
-		GameType.register(BuildRush.id("standard"), BRConfig.CODEC, BRWaiting::open);
+		GameTypes.register(BuildRush.id("standard"), BRConfig.CODEC, BRWaiting::open);
 	}
 
 	public static Identifier id(String s) {

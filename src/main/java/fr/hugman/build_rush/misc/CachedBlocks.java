@@ -3,6 +3,9 @@ package fr.hugman.build_rush.misc;
 import net.minecraft.block.BlockState;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.storage.NbtReadView;
+import net.minecraft.storage.ReadView;
+import net.minecraft.util.ErrorReporter;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3i;
 import xyz.nucleoid.map_templates.BlockBounds;
@@ -55,7 +58,8 @@ public class CachedBlocks {
 			var nbt = entry.getValue();
 			var entity = world.getBlockEntity(targetPos);
 			if (entity != null) {
-				entity.read(nbt, world.getRegistryManager());
+				ReadView view = NbtReadView.create(ErrorReporter.EMPTY, world.getRegistryManager(), nbt);
+				entity.read(view);
 			}
 		}
 	}

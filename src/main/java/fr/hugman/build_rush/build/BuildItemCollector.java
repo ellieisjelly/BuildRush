@@ -12,13 +12,14 @@ import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.PotionContentsComponent;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.*;
-import net.minecraft.nbt.NbtCompound;
 import net.minecraft.potion.Potions;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.property.IntProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.state.property.Property;
+import net.minecraft.storage.NbtWriteView;
+import net.minecraft.util.ErrorReporter;
 import net.minecraft.util.Unit;
 import net.minecraft.util.math.BlockPos;
 import org.jetbrains.annotations.Nullable;
@@ -230,8 +231,10 @@ public class BuildItemCollector {
     }
 
     public static void addBlockEntityNbt(ServerWorld world, ItemStack stack, BlockEntity blockEntity) {
-        NbtCompound nbt = blockEntity.createNbtWithIdentifyingData(world.getRegistryManager());
-        BlockItem.setBlockEntityData(stack, blockEntity.getType(), nbt);
+        NbtWriteView view = NbtWriteView.create(ErrorReporter.EMPTY);
+        blockEntity.writeComponentlessData(view);
+        blockEntity.removeFromCopiedStackData(view);
+        BlockItem.setBlockEntityData(stack, blockEntity.getType(), view);
         stack.applyComponentsFrom(blockEntity.createComponentMap());
     }
 }
